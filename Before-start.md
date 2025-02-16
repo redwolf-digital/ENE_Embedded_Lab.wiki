@@ -63,3 +63,10 @@ In the check box, make sure the ```ST-Link Driver``` option is selected. After t
 </br></br>
 
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/Install_0005.png)
+
+### One more thing
+After you open the **STM32CubeIDE** program, it will ask where you want to use the workspace to save your projects.</br></br>
+By default, the workspace will be located at ```C:\Users\<YOUR_USER>\Documents\STMworkspace``` You can choose to change it or leave it as is. Once you've finished setting it up, click the Launch button. If you don't want this page to appear again, check the box labeled ```Use this as the default and do not ask again```
+</br></br>
+
+![](ttps://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/initIDE_0000.png)
