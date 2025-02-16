@@ -1,1 +1,18 @@
-Before start
+# BEFORE START
+Before starting, it is important to note that firmware development for most embedded devices is generally done using C or C++ and does not typically support high-level languages such as Python or Java. Therefore, learners are required to have a basic understanding of C and/or C++ beforehand. For those whose foundation is not strong enough, recommended learning resources can be found at:</br></br>
+[W3schools - C Tutorial](https://www.w3schools.com/c/)
+</br></br>
+
+for about software, it is necessary to install the following programs:
+* [STM32CubeIDE 1.16.0 or above](https://www.st.com/en/development-tools/stm32cubeide.html)
+</br>
+
+and some hardware:
+* Any STM32 Develop board
+* ST-Link debugger V2 or above (*optional*)
+</br>
+
+> [!WARNING]  
+> request if your develop board is not included or built-in debugger
+
+### how to install STM32CubeIDE
