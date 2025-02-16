@@ -13,6 +13,21 @@ and some hardware:
 </br>
 
 > [!WARNING]  
-> request if your develop board is not included or built-in debugger
+> debugger request if your develop board is not included or built-in debugger
 
 ### how to install STM32CubeIDE
+1. Download software from offical [website](https://www.st.com/en/development-tools/stm32cubeide.html)</br></br>
+![](/image/wiki/Install_0000.png)
+</br></br>
+and download according to the OS you are using.</br></br>
+![](/image/wiki/Install_0001.png)
+</br></br>
+After accepting the terms of use, for those who do not have an ST account yet, please register first. You can use either your personal email or your university email.</br></br>
+![](/image/wiki/Install_0002.png)
+</br></br>
+After this, STMicroelectronics will send a download link for the program to the email you registered with.
+</br></br>
+![](/image/wiki/Install_0003.png)
+</br></br>
+> [!CAUTION]
+> **MyST Account** is required to download services within the STM32CubeIDE program. Therefore, you need to register for it.
