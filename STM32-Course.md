@@ -74,7 +74,7 @@ By default, the workspace will be located at ```C:\Users\<YOUR_USER>\Documents\S
 # About F411
 ST Microelectronics is one of the companies that manufactures microcontrollers, similar to others like Microchip/Atmel (PIC, Atmega), NXP, Texas Instruments, or Analog Devices (DSP). It is widely popular in the industrial sector. ST also offers a variety of ARM-based controllers in different series, including general-purpose, high-performance, and low-power models.</br></br>
 
-![](/image/wiki/STM32port.png)</br></br>
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/STM32port.png)</br></br>
 
 In this class, we will focus on the STM32F411, an ARM-based microcontroller with a main CPU that features the ***Arm® Cortex®-M4 with Floating-Point Unit (FPU)***. When compared to the specifications of the Arduino Uno (Atmega328p), the comparison is as follows:
 

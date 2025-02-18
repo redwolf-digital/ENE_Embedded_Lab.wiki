@@ -1,6 +1,6 @@
 ## STM content list</br>  
 0. [Before start](https://github.com/redwolf-digital/ENE_Embedded_Lab/wiki/STM32-Course#before-start)</br>
-1. [Hardware intro]()
+1. [Hardware intro](https://github.com/redwolf-digital/ENE_Embedded_Lab/wiki/STM32-Course#about-f411)
     - about F411
     - Clock config
 2. [GPIO]()
