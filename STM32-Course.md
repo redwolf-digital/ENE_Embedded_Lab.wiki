@@ -104,7 +104,7 @@ In this class, we will focus on the STM32F411, an ARM-based microcontroller with
 
 ### Software over view
 
-![](/image/wiki/software_0000.png)
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/software_0000.png)
 
 1. tools bar
 2. Project explorer
@@ -120,7 +120,7 @@ File > New > STM32 Project
 ```
 </br>
 
-![](/image/wiki/software_0001.png)
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/software_0001.png)
 
 </br>
 
@@ -128,7 +128,7 @@ File > New > STM32 Project
 After the program displays this pop-up, select the microcontroller model that matches the one you are using. In this case, it is the ```STM32F144ECU6```. Enter this in the ```Commercial part number``` select and then click ```Next```
 </br></br>
 
-![](/image/wiki/software_0002.png)
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/software_0002.png)
 
 > [!NOTE]  
 > If you are not logged in, the program will prompt you to log in to download the services and libraries for the specific chip. Please log in to complete the process.
@@ -139,7 +139,7 @@ After the program displays this pop-up, select the microcontroller model that ma
 In this step, name your project as desired and click ```Finish``` In this case, the project will be named ```FirstProject```.
 </br></br>
 
-![](/image/wiki/software_0003.png)
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/software_0003.png)
 
 </br>
 
@@ -150,6 +150,6 @@ In this step, name your project as desired and click ```Finish``` In this case, 
 
 **DONE**</br>
 
-![](/image/wiki/software_0006.png)
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/software_0006.png)
 
 ### Clock structure and config
