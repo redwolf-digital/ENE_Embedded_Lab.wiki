@@ -19,7 +19,7 @@ and some hardware:
 > [!WARNING]  
 > debugger request if your develop board is not included or built-in debugger
 
-## how to install STM32CubeIDE
+# How to install STM32CubeIDE
 ### 1. Prepare the installer
 Download software from offical [website](https://www.st.com/en/development-tools/stm32cubeide.html)</br></br>
 
