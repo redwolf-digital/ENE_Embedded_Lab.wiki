@@ -124,7 +124,7 @@ File > New > STM32 Project
 
 </br>
 
-**STEP 2:**</br>
+**STEP 2:**  
 After the program displays this pop-up, select the microcontroller model that matches the one you are using. In this case, it is the ```STM32F144ECU6```. Enter this in the ```Commercial part number``` select and then click ```Next```
 </br></br>
 
@@ -135,7 +135,7 @@ After the program displays this pop-up, select the microcontroller model that ma
 
 </br>
 
-**STEP 3:**</br>
+**STEP 3:**  
 In this step, name your project as desired and click ```Finish``` In this case, the project will be named ```FirstProject```.
 </br></br>
 
@@ -148,7 +148,7 @@ In this step, name your project as desired and click ```Finish``` In this case, 
 
 </br>
 
-**DONE**</br>
+**DONE**  
 
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/software_0006.png)
 
@@ -176,25 +176,25 @@ Before moving to the next step, there’s one more important thing to understand
 
 As you can see, there are two oscillators, Y1 and Y2, connected to the system. Y1 is connected to PC14 and PC15 with a frequency of 32.768 kHz, acting as a **Low-Speed Clock (LSE)** for the internal Real Time Clock (RTC) module used for timekeeping. Meanwhile, Y2 is a **High-Speed Clock (HSE)** with a frequency of 25 MHz, connected to PH0 and PH1.</br></br>
 
-**STEP1** </br>
+**STEP1**  
 ```Categories > RCC > High Speed Clock(HSE) > Crystal/Ceramic Resonator```
 
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/CLK_CGF_0000.png)
 
 </br>
 
-**STEP2**</br>
+**STEP2**  
 ```Categories > SYS > Debug > Serial Wire```
 
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/CLK_CGF_0001.png)
 
-> [!IMPORTANT]  
+> [!WARNING]  
 > In the SYS configuration, if you don't enable Debug, you won't be able to test your code. In some worst-case scenarios, you might lose the ability to reprogram chip. Fixing this issue could require special tools and software, ensure that Debug is enabled.</br></br>
 However, if you’re creating a product for sale or only need to program the chip only one time, you can disable this feature.
 
 </br>
 
-**STEP3**</br>
+**STEP3**  
  
  1. Verify that the ```input frequency``` is set to 25 MHz according to the schematic.
  2. In the ```PLL Source Mux```, select ```HSE``` to use the external oscillator.
@@ -204,4 +204,4 @@ However, if you’re creating a product for sale or only need to program the chi
 
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/CLK_CGF_0002.png)
 
-**DONE**
+**DONE**  
