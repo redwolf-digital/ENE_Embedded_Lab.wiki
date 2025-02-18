@@ -70,3 +70,34 @@ By default, the workspace will be located at ```C:\Users\<YOUR_USER>\Documents\S
 </br></br>
 
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/initIDE_0000.png)
+
+# About F411
+ST Microelectronics is one of the companies that manufactures microcontrollers, similar to others like Microchip/Atmel (PIC, Atmega), NXP, Texas Instruments, or Analog Devices (DSP). It is widely popular in the industrial sector. ST also offers a variety of ARM-based controllers in different series, including general-purpose, high-performance, and low-power models.</br></br>
+
+![](/image/wiki/STM32port.png)</br></br>
+
+In this class, we will focus on the STM32F411, an ARM-based microcontroller with a main CPU that features the ***Arm® Cortex®-M4 with Floating-Point Unit (FPU)***. When compared to the specifications of the Arduino Uno (Atmega328p), the comparison is as follows:
+
+|| **STM32F411** | **STM32F103** | **Arduino uno (Atmega328p)** |
+|:-- | :-: | :-: | :-: |
+| Processor | 	ARM Cortex-M4</br>(32-bit) | ARM Cortex-M3</br>(32-bit) | AVR RISC</br>(8-bit) |
+| Max clock speed | 100 MHz | 72 MHz | 16 MHz |
+| RAM | 128 KB | 20 KB | 2 KB |
+| FLASH | 512 KB| 64 KB | 32 KB |
+| FPU | ✅ | ❌ | ❌ |
+| DMA | ✅ </br> 12 channels | ✅ </br> 7 channels | ❌ |
+| UART/USART | 4 | 5 | 1 |
+| SPI | 3 | 2 | 1 |
+| I2C | 3 |  2 |1 |
+| Timers | 14 | 11 | 3 |
+| ADC | 1 Core (12 bit) </br> 16 channels | 2 Core (12 bit) </br> 16 channels | 1 Core (10 bit) </br> 6 channels |
+| GPIO | 50 | 37 | 23 |
+| USB | 1 </br> OTG Full speed | 1 <br> Full speed | ❌ |
+| CAN | 1 | 1 | ❌ |
+| SDIO | 1 | ❌ | ❌ |
+| RTC | 1 | 1 | 1 |
+| Analog comparator | ❌ | ❌ | 1 |
+| WDT | 1 | 1 | 1 |
+| Crypto/CRC | 1 | 1 | ❌ |
+
+</br></br> 
