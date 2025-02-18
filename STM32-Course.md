@@ -92,7 +92,7 @@ In this class, we will focus on the STM32F411, an ARM-based microcontroller with
 | Timers | 14 | 11 | 3 |
 | ADC | 1 Core (12 bit) </br> 16 channels | 2 Core (12 bit) </br> 16 channels | 1 Core (10 bit) </br> 6 channels |
 | GPIO | 50 | 37 | 23 |
-| USB | 1 </br> OTG Full speed | 1 <br> Full speed | ❌ |
+| USB | 1 </br> OTG Full speed | 1 </br> Full speed | ❌ |
 | CAN | 1 | 1 | ❌ |
 | SDIO | 1 | ❌ | ❌ |
 | RTC | 1 | 1 | 1 |
@@ -100,4 +100,56 @@ In this class, we will focus on the STM32F411, an ARM-based microcontroller with
 | WDT | 1 | 1 | 1 |
 | Crypto/CRC | 1 | 1 | ❌ |
 
-</br></br> 
+</br>
+
+### Software over view
+
+![](/image/wiki/software_0000.png)
+
+1. tools bar
+2. Project explorer
+3. Text editer workspace
+4. Debug console
+</br>
+
+### create first project
+
+**STEP 1:**
+```
+File > New > STM32 Project
+```
+</br>
+
+![](/image/wiki/software_0001.png)
+
+</br>
+
+**STEP 2:**</br>
+After the program displays this pop-up, select the microcontroller model that matches the one you are using. In this case, it is the ```STM32F144ECU6```. Enter this in the ```Commercial part number``` select and then click ```Next```
+</br></br>
+
+![](/image/wiki/software_0002.png)
+
+> [!NOTE]  
+> If you are not logged in, the program will prompt you to log in to download the services and libraries for the specific chip. Please log in to complete the process.
+
+</br>
+
+**STEP 3:**</br>
+In this step, name your project as desired and click ```Finish``` In this case, the project will be named ```FirstProject```.
+</br></br>
+
+![](/image/wiki/software_0003.png)
+
+</br>
+
+> [!NOTE]  
+> If a pop-up regarding the terms of use appears, don't worry. Simply click "Accept" to proceed.
+
+</br>
+
+**DONE**</br>
+
+![](/image/wiki/software_0006.png)
+
+### Clock structure and config
