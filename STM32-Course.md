@@ -153,3 +153,55 @@ In this step, name your project as desired and click ```Finish``` In this case, 
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/software_0006.png)
 
 ### Clock structure and config
+
+Before configuring the clock, we need to understand a bit about the internal structure of the chip. Refer to the ```stm32f411_datasheet``` on page 16 to get a general idea of how components inside the chip are connected to various buses. This understanding will make it easier to work with the chip. Every microcontroller (MCU) or microprocessor (MPU) includes such information, which can be found in the datasheet provided by the chip manufacturer.</br></br>
+
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/STM32F411_Block.png)
+
+</br>
+
+Typically, the controllers or peripheral controllers within a chip are managed by a clock signal, which can originate from either an external or internal clock source, depending on your configuration. The complexity or functionality depends on the structure of the clock distribution system within the chip. For the STM32F411, this is referenced in the Reference Manual from the file ```stm32f411_ReferenceManual_RM0383``` or ```RM0383```, specifically on page 93.</br></br>
+
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/ClockTree.png)
+
+</br>
+
+You'll notice that the clock distribution system is filled with a complex network of connections. If you were to manually control it using registers, this page would be critical as it specifies which bits need to be set in the registers. However, to simplify the process and reduce the complexity, the **STM32CubeIDE** program provides a menu for *configuring and calculating* the values for PLL Config automatically, making it much easier to work with.</br></br>
+
+Before moving to the next step, there’s one more important thing to understand **the schematic diagram** of the board you're working with. Whether it's a custom-designed board or a purchased one, the schematic or block diagram of the system is always essential. It helps us understand what components are connected within the system.</br></br>
+
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/Sch_BoardF411.png)
+
+</br>
+
+As you can see, there are two oscillators, Y1 and Y2, connected to the system. Y1 is connected to PC14 and PC15 with a frequency of 32.768 kHz, acting as a **Low-Speed Clock (LSE)** for the internal Real Time Clock (RTC) module used for timekeeping. Meanwhile, Y2 is a **High-Speed Clock (HSE)** with a frequency of 25 MHz, connected to PH0 and PH1.</br></br>
+
+**STEP1** </br>
+```Categories > RCC > High Speed Clock(HSE) > Crystal/Ceramic Resonator```
+
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/CLK_CGF_0000.png)
+
+</br>
+
+**STEP2**</br>
+```Categories > SYS > Debug > Serial Wire```
+
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/CLK_CGF_0001.png)
+
+> [!IMPORTANT]  
+> In the SYS configuration, if you don't enable Debug, you won't be able to test your code. In some worst-case scenarios, you might lose the ability to reprogram chip. Fixing this issue could require special tools and software, ensure that Debug is enabled.</br></br>
+However, if you’re creating a product for sale or only need to program the chip only one time, you can disable this feature.
+
+</br>
+
+**STEP3**</br>
+ 
+ 1. Verify that the ```input frequency``` is set to 25 MHz according to the schematic.
+ 2. In the ```PLL Source Mux```, select ```HSE``` to use the external oscillator.
+ 3. In the ```System Clock Mux```, select ```PLLCLK``` as the system clock.
+ 4. ```HCLK``` is the main clock for the CPU and the system, and in this case, it will be set to the maximum frequency of 100 MHz.
+ 5. After pressing **Enter**, the system will automatically calculate the clock signal values for various components.</br></br>
+
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/CLK_CGF_0002.png)
+
+**DONE**
