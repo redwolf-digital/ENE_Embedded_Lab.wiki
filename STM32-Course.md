@@ -226,3 +226,23 @@ Your code will be located at :
 </br>
 
 **DONE**  
+
+
+# GPIO
+GPIO (General-Purpose Input/Output) refers to the input and output pins that can be configured to operate in various modes on the STM32F411EC microcontroller. These pins allow efficient control of external devices such as LEDs, buttons, and various modules.
+The STM32F411EC GPIO can operate in four main modes:  
+  
+- **Input Mode** – Used to receive external signals
+- **Output Mode** – Used to send signals to external devices
+- **Alternate Function Mode** – Used for peripheral communication such as UART, SPI, I2C
+- **Analog Mode** – Used for ADC (Analog-to-Digital Converter)
+</br>
+  
+![](/image/wiki/IO_0000.png)
+  
+</br>
+  
+> [!CAUTION]
+> STM32, MCU, or even sensors nowadays mostly operate at a 3.3V voltage level. Although some datasheets state that certain GPIOs are 5V tolerant, I recommend using logic levels that do not exceed 3.3V to prevent potential issues. If the peripheral device or module operates at 5V logic, a logic level converter should be used to adjust the voltage levels accordingly.  
+  
+### GPIO INPUT
