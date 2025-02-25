@@ -227,7 +227,22 @@ Your code will be located at :
 
 **DONE**  
 
+### About HAL
+**HAL** ***(Hardware Abstraction Layer)*** is a library developed by STMicroelectronics to simplify firmware development for STM32 microcontrollers. HAL acts as an intermediate layer between hardware and user software, making it easier to write portable and maintainable code.</br>
 
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/HAL_0000.png)
+  
+**HAL VS Low Level (LL)**
+| Feature | HAL | LL |
+| :-- | :-: | :-: |
+| Ease of use | ✅ | ❌ |
+| High performance | ❌ | ✅ |
+| Readable and maintainable code | ✅ | ❌ |
+| Low power consumption | ❌ | ✅ |
+| Memory Usage | More due to library overhead | Less, as it avoids unnecessary abstraction |
+| Flexibility | Good for general applications | Best for performance-critical applications |
+  
+  
 # GPIO
 GPIO (General-Purpose Input/Output) refers to the input and output pins that can be configured to operate in various modes on the STM32F411EC microcontroller. These pins allow efficient control of external devices such as LEDs, buttons, and various modules.
 The STM32F411EC GPIO can operate in four main modes:  
@@ -238,7 +253,7 @@ The STM32F411EC GPIO can operate in four main modes:
 - **Analog Mode** – Used for ADC (Analog-to-Digital Converter)
 </br>
   
-![](/image/wiki/IO_0000.png)
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/IO_0000.png)
   
 </br>
   
@@ -246,3 +261,13 @@ The STM32F411EC GPIO can operate in four main modes:
 > STM32, MCU, or even sensors nowadays mostly operate at a 3.3V voltage level. Although some datasheets state that certain GPIOs are 5V tolerant, I recommend using logic levels that do not exceed 3.3V to prevent potential issues. If the peripheral device or module operates at 5V logic, a logic level converter should be used to adjust the voltage levels accordingly.  
   
 ### GPIO INPUT
+Basic read GPIO example.
+#### REGISTER based
+```c
+#include "stm32f4xx.h"
+```
+
+#### HAL based
+```c
+#include "stm32f4xx.h"
+```
