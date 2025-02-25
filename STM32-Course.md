@@ -232,6 +232,10 @@ Your code will be located at :
 
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/HAL_0000.png)
   
+<p align="center">
+  <img src="https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/HAL_0000.png">
+</p>
+  
 **HAL VS Low Level (LL)**
 | Feature | HAL | LL |
 | :-- | :-: | :-: |
