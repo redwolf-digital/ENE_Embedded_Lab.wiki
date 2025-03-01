@@ -229,8 +229,6 @@ Your code will be located at :
 
 ### About HAL
 **HAL** ***(Hardware Abstraction Layer)*** is a library developed by STMicroelectronics to simplify firmware development for STM32 microcontrollers. HAL acts as an intermediate layer between hardware and user software, making it easier to write portable and maintainable code.</br>
-
-![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/HAL_0000.png)
   
 <p align="center">
   <img src="https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/HAL_0000.png">
@@ -266,6 +264,67 @@ The STM32F411EC GPIO can operate in four main modes:
   
 ### GPIO INPUT
 Basic read GPIO example.
+#### REGISTER based
+
+This function initializes a GPIO pin, but if you've already set up GPIOs in your system initialization, you may skip this step. However, it's necessary if you haven't configured it initially or are using a different development environment such as Keil.
+  
+From the Reference Manual RM0383, section 8.3.9, on page 152, we can get a general idea of the necessary configurations. The basic setup can be done as follows:
+```
+Step 1: Enable the GPIOx clock  
+Step 2: Configure GPIOxn as an input  
+Step 3: Operate the GPIO  
+```
+**Example :** Set PB1 as input
+```c
+void GPIOB_Config(void) {
+    // step 1 : enable GPIOB clock
+    RCC -> AHB1ENR |= (1 << 1);
+    // step 2 : Config PB1 as input
+    GPIOB -> MODER &= ~(0x3 << (1 * 2)); 
+}
+```
+```c
+unsigned char Read_PB1(void) {
+    return (GPIOB -> IDR & (1 << 1)) ? 1 : 0;
+}
+```
+**Step 1**  
+Since GPIO requires a clock for signal sampling, we need to enable the clock for GPIO. GPIOB is connected to the AHB1 bus, so we must refer to the section on Clock Configuration, specifically on page 117, section 6.3.9, **RCC AHB1 peripheral clock enable register (RCC_AHB1ENR)**.  
+so we will set bit 1 to 1  
+![](/image/wiki/GPIO_0000.png)  
+**Step 2**  
+After that, set the mode of the GPIO as needed.  
+![](/image/wiki/GPIO_0001.png)
+**Step 3**  
+Read the status of the GPIO by accessing the IDR Register.  
+![](/image/wiki/GPIO_0002.png)
+**Step 4 Upload and debug**  
+In the toolbar, if you click "build" (the hammer icon) and there are no errors, click "Debug" (the green bug icon)  and wait for the program to upload to the microcontroller.
+
+#### HAL based
+```c
+#include "stm32f4xx.h"
+```
+  
+circuit in test
+![](/image/wiki/SCH_0000.png)
+  
+### GPIO Input Interrupt
+Basic read GPIO example.
+#### REGISTER based
+```c
+#include "stm32f4xx.h"
+```
+
+#### HAL based
+```c
+#include "stm32f4xx.h"
+```
+circuit in test
+![](/image/wiki/SCH_0000.png)
+
+### GPIO Output
+Basic write GPIO example.
 #### REGISTER based
 ```c
 #include "stm32f4xx.h"
