@@ -291,13 +291,13 @@ unsigned char Read_PB1(void) {
 **Step 1**  
 Since GPIO requires a clock for signal sampling, we need to enable the clock for GPIO. GPIOB is connected to the AHB1 bus, so we must refer to the section on Clock Configuration, specifically on page 117, section 6.3.9, **RCC AHB1 peripheral clock enable register (RCC_AHB1ENR)**.  
 so we will set bit 1 to 1  
-![](/image/wiki/GPIO_0000.png)  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0000.png)  
 **Step 2**  
 After that, set the mode of the GPIO as needed.  
-![](/image/wiki/GPIO_0001.png)
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0001.png)
 **Step 3**  
 Read the status of the GPIO by accessing the IDR Register.  
-![](/image/wiki/GPIO_0002.png)
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0002.png)
 **Step 4 Upload and debug**  
 In the toolbar, if you click "build" (the hammer icon) and there are no errors, click "Debug" (the green bug icon)  and wait for the program to upload to the microcontroller.
 
@@ -307,7 +307,7 @@ In the toolbar, if you click "build" (the hammer icon) and there are no errors, 
 ```
   
 circuit in test
-![](/image/wiki/SCH_0000.png)
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/SCH_0000.png)
   
 ### GPIO Input Interrupt
 Basic read GPIO example.
