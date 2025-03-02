@@ -275,17 +275,32 @@ Step 2: Configure GPIOxn as an input
 Step 3: Operate the GPIO  
 ```
 **Example :** Set PB1 as input
-```c
+
+```C
+int  count;
+
 void GPIOB_Config(void) {
     // step 1 : enable GPIOB clock
     RCC -> AHB1ENR |= (1 << 1);
     // step 2 : Config PB1 as input
     GPIOB -> MODER &= ~(0x3 << (1 * 2)); 
 }
-```
-```c
+
 unsigned char Read_PB1(void) {
     return (GPIOB -> IDR & (1 << 1)) ? 1 : 0;
+}
+
+int main(void) {
+
+    GPIOB_Config();
+
+    while(1) {
+
+        if(Read_PB1() == 1) {
+            count++;
+        }
+
+    }
 }
 ```
 **Step 1**  
@@ -294,43 +309,73 @@ so we will set bit 1 to 1
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0000.png)  
 **Step 2**  
 After that, set the mode of the GPIO as needed.  
-![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0001.png)
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0001.png)  
 **Step 3**  
 Read the status of the GPIO by accessing the IDR Register.  
-![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0002.png)
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0002.png)  
 **Step 4 Upload and debug**  
-In the toolbar, if you click "build" (the hammer icon) and there are no errors, click "Debug" (the green bug icon)  and wait for the program to upload to the microcontroller.
-
+In the toolbar, if you click "build" (the hammer icon) and there are no errors, click "Debug" (the green bug icon)  and wait for the program to upload to the microcontroller.  
+**Step 5**  
+After that, add the variable ```count``` in Live expressions and press the **Resume** button in the toolbar or **F8** to start debugging.  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/Debug_0000.png)  
+circuit in test  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/SCH_0000.png)  
+  
 #### HAL based
+In ```<project name>.ioc```, in Pinout view, click on pin PB1, select input, and then click ```Device Configuration Tool Code Generation```.  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/setting_0000.png)  
+**Example :** Read PB1  
 ```c
-#include "stm32f4xx.h"
+int count;
+
+int main(void) {
+    
+    while(1) {
+        if(HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_1) == 1) {
+            count++;
+	    }
+    }
+}
 ```
   
-circuit in test
-![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/SCH_0000.png)
+debug and try again.  
+
+### GPIO Input pull-up/pull-down
+From the previous section, we can see that the system is unstable due to the floating input, which makes it sensitive to external noise and the parasitic capacitance within the CMOS circuit. This causes the system to be unable to determine whether the signal is 1 or 0, leading to unexpected behavior.  
+Enabling Pull-up or Pull-down helps prevent the input from floating, making the input pin more stable. The Pull-up or Pull-down circuit can be implemented using an external resistor or by enabling the internal resistor in the microcontroller.  
   
-### GPIO Input Interrupt
-Basic read GPIO example.
-#### REGISTER based
-```c
-#include "stm32f4xx.h"
-```
+According to section 8.4.4, on page 158, set bits ```3:2``` in the ```GPIOx_PUPDR``` register to ```0x01``` to enable the internal pull-up resistor.  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0003.png)  
 
-#### HAL based
-```c
-#include "stm32f4xx.h"
-```
-circuit in test
-![](/image/wiki/SCH_0000.png)
+**Example :** Set PB1 as input with enable internal pull-up resistor  
+```C
+int  count;
 
-### GPIO Output
-Basic write GPIO example.
-#### REGISTER based
-```c
-#include "stm32f4xx.h"
-```
+void GPIOB_Config(void) {
+    // step 1 : enable GPIOB clock
+    RCC -> AHB1ENR |= (0x01 << 1);
+    // step 2 : Config PB1 as input
+    GPIOB -> MODER &= ~(0x03 << (1 * 2)); 
+    // Optional: Enable pull-up or pull-down if needed
+    GPIOB->PUPDR |= (0x01 << (1 * 2));
+}
 
-#### HAL based
-```c
-#include "stm32f4xx.h"
+unsigned char Read_PB1(void) {
+    return (GPIOB -> IDR & (1 << 1)) ? 1 : 0;
+}
+
+int main(void) {
+
+    GPIOB_Config();
+
+    while(1) {
+
+        if(Read_PB1() == 0) {
+            count++;
+        }
+
+    }
+}
 ```
+  
+debug and try again.  
