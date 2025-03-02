@@ -6,6 +6,7 @@
     - [About HAL](https://github.com/redwolf-digital/ENE_Embedded_Lab/wiki/STM32-Course#about-hal)
 2. [GPIO](https://github.com/redwolf-digital/ENE_Embedded_Lab/wiki/STM32-Course#gpio)
     - [GPIO Input](https://github.com/redwolf-digital/ENE_Embedded_Lab/wiki/STM32-Course#gpio-input)
+        - [Input Pull-up/Pull-down](https://github.com/redwolf-digital/ENE_Embedded_Lab/wiki/STM32-Course#gpio-input-pull-uppull-down)
     - GPIO Input Interrupt
     - GPIO Output
 3. [TIMMER]()

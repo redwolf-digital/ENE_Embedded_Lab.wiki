@@ -262,7 +262,7 @@ The STM32F411EC GPIO can operate in four main modes:
 > [!CAUTION]
 > STM32, MCU, or even sensors nowadays mostly operate at a 3.3V voltage level. Although some datasheets state that certain GPIOs are 5V tolerant, I recommend using logic levels that do not exceed 3.3V to prevent potential issues. If the peripheral device or module operates at 5V logic, a logic level converter should be used to adjust the voltage levels accordingly.  
   
-### GPIO INPUT
+### GPIO Input
 Basic read GPIO example.
 #### REGISTER based
 
@@ -346,7 +346,8 @@ Enabling Pull-up or Pull-down helps prevent the input from floating, making the 
   
 According to section 8.4.4, on page 158, set bits ```3:2``` in the ```GPIOx_PUPDR``` register to ```0x01``` to enable the internal pull-up resistor.  
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0003.png)  
-
+  
+#### REGISTER based
 **Example :** Set PB1 as input with enable internal pull-up resistor  
 ```C
 int  count;
@@ -379,3 +380,27 @@ int main(void) {
 ```
   
 debug and try again.  
+
+#### HAL based
+In ```<project name>.ioc```, in ```System core > GPIO```, in configuration options ```GPIO Pull-up/Pull-down > Pull-up```, and then click ```Device Configuration Tool Code Generation```.  
+  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0004.png)  
+  
+**Example :** Read PB1 with enable internal pull-up resistor    
+  
+```c
+int count;
+
+int main(void) {
+    
+    while(1) {
+        if(HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_1) == 0) {
+            count++;
+	    }
+    }
+}
+```
+  
+debug and try again.  
+  
+### GPIO Input Interrupt
