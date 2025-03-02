@@ -281,13 +281,13 @@ int  count;
 
 void GPIOB_Config(void) {
     // step 1 : enable GPIOB clock
-    RCC -> AHB1ENR |= (1 << 1);
+    RCC -> AHB1ENR |= (0x01 << 1);
     // step 2 : Config PB1 as input
-    GPIOB -> MODER &= ~(0x3 << (1 * 2)); 
+    GPIOB -> MODER &= ~(0x03 << (1 * 2)); 
 }
 
 unsigned char Read_PB1(void) {
-    return (GPIOB -> IDR & (1 << 1)) ? 1 : 0;
+    return (GPIOB -> IDR & (0x01 << 1)) ? 1 : 0;
 }
 
 int main(void) {
@@ -404,3 +404,62 @@ int main(void) {
 debug and try again.  
   
 ### GPIO Input Interrupt
+Input Interrupt is a mechanism in microcontrollers that allows the CPU to respond to external inputs without continuously looping to check the input status (Polling). It can trigger a special function to handle the event immediately without waiting for the loop cycle. This helps reduce power consumption in some chips, such as when receiving input from a user/sensor or waking up the MCU from Sleep mode.  
+  
+#### REGISTER based
+**Example :** Read PB1 interrupt with enable internal pull-up resistor and detect only falling signal  
+```c
+void EXTI1_IRQHandler(void) {
+	if(EXTI -> PR & EXTI_PR_PR1) {
+		// Clear the pending bit (In this example, macros are used instead of bitwise operations.)
+		EXTI -> PR |= EXTI_PR_PR1;
+
+		// Your code begin here
+		count++;
+	}
+}
+
+void GPIOB_Config(void) {
+    // step 1 : enable GPIOB clock
+    RCC -> AHB1ENR |= (0x01 << 1);
+    // step 2 : Config PB1 as input
+    GPIOB -> MODER &= ~(0x03 << (1 * 2));
+    // step 3 Optional: Enable pull-up or pull-down if needed
+    GPIOB -> PUPDR |= (0x01 << (1 * 2));
+
+    // step 4 : Enable SYSCFG clock for EXTI
+    RCC -> APB2ENR |= (0x01 << (1* 14));
+    // step 5 : Map EXTI1 to PB1
+	SYSCFG -> EXTICR[0] &= ~(0x01 << (1 * 4));	// Clear EXTI1 config
+	SYSCFG -> EXTICR[0] |= (0x01 << (1 * 4));	// Set EXTI1 to PB1
+    // step 6 : Enable EXTI1 and set detection type
+	EXTI -> IMR |= (0x01 << (1 * 1)); 	// Enable EXTI1 interrupt
+	EXTI -> FTSR |= (0x01 << (1 * 1));	// Enable falling edge
+    // step 7 : Call NVIC IRQ
+	NVIC_EnableIRQ(EXTI1_IRQn);		    // Enable EXTI1 interrupt in NVIC
+	NVIC_SetPriority(EXTI1_IRQn, 0);    // Set priority (Optional)
+
+
+    int main() {
+
+        GPIOB_Config();
+
+        while(1){
+
+        }
+    }
+}
+```
+**Step 1 to 3 :** are the same as the previous steps.  
+**Step 4 :**  
+Since EXTI is connected to the APB2 bus, similar to GPIO, it is necessary to enable the clock for EXTI as well. This can be done through the RCC Register.  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image//image/wiki/GPIO_0005.png)  
+**Step 5 :**  
+Connect PB1 to EXTI1 by using ```SYSCFG_EXTICR[0]```.  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image//image/wiki/GPIO_0006.png)  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image//image/wiki/GPIO_0007.png)  
+**Step 6 :**  
+Enable the interrupt by using the interrupt mask and choose the type of detection you want. Both edge types can be enabled, but in this case, only the Falling edge will be enabled.  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image//image/wiki/GPIO_0009.png)  
+**Step 7 :**  
+Call the NVIC API function and set the priority (though it’s optional, setting the priority is recommended in cases where the interrupt priority is important for certain tasks).
