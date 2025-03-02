@@ -453,13 +453,13 @@ void GPIOB_Config(void) {
 **Step 1 to 3 :** are the same as the previous steps.  
 **Step 4 :**  
 Since EXTI is connected to the APB2 bus, similar to GPIO, it is necessary to enable the clock for EXTI as well. This can be done through the RCC Register.  
-![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/image/wiki/GPIO_0005.png)  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0005.png)  
 **Step 5 :**  
 Connect PB1 to EXTI1 by using ```SYSCFG_EXTICR[0]```.  
-![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/image/wiki/GPIO_0006.png)  
-![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/image/wiki/GPIO_0007.png)  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0006.png)  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0007.png)  
 **Step 6 :**  
 Enable the interrupt by using the interrupt mask and choose the type of detection you want. Both edge types can be enabled, but in this case, only the Falling edge will be enabled.  
-![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/image/wiki/GPIO_0009.png)  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0009.png)  
 **Step 7 :**  
 Call the NVIC API function and set the priority (though it’s optional, setting the priority is recommended in cases where the interrupt priority is important for certain tasks).
