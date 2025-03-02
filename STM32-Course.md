@@ -430,25 +430,25 @@ void GPIOB_Config(void) {
     // step 4 : Enable SYSCFG clock for EXTI
     RCC -> APB2ENR |= (0x01 << (1* 14));
     // step 5 : Map EXTI1 to PB1
-	SYSCFG -> EXTICR[0] &= ~(0x01 << (1 * 4));	// Clear EXTI1 config
-	SYSCFG -> EXTICR[0] |= (0x01 << (1 * 4));	// Set EXTI1 to PB1
+    SYSCFG -> EXTICR[0] &= ~(0x01 << (1 * 4));	// Clear EXTI1 config
+    SYSCFG -> EXTICR[0] |= (0x01 << (1 * 4));	// Set EXTI1 to PB1
     // step 6 : Enable EXTI1 and set detection type
 	EXTI -> IMR |= (0x01 << (1 * 1)); 	// Enable EXTI1 interrupt
 	EXTI -> FTSR |= (0x01 << (1 * 1));	// Enable falling edge
     // step 7 : Call NVIC IRQ
 	NVIC_EnableIRQ(EXTI1_IRQn);		    // Enable EXTI1 interrupt in NVIC
 	NVIC_SetPriority(EXTI1_IRQn, 0);    // Set priority (Optional)
+}
 
+int main() {
 
-    int main() {
+    GPIOB_Config();
 
-        GPIOB_Config();
+    while(1){
 
-        while(1){
-
-        }
     }
 }
+
 ```
 **Step 1 to 3 :** are the same as the previous steps.  
 **Step 4 :**  
@@ -462,4 +462,7 @@ Connect PB1 to EXTI1 by using ```SYSCFG_EXTICR[0]```.
 Enable the interrupt by using the interrupt mask and choose the type of detection you want. Both edge types can be enabled, but in this case, only the Falling edge will be enabled.  
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0009.png)  
 **Step 7 :**  
-Call the NVIC API function and set the priority (though it’s optional, setting the priority is recommended in cases where the interrupt priority is important for certain tasks).
+Call the NVIC API function and set the priority (though it’s optional, setting the priority is recommended in cases where the interrupt priority is important for certain tasks).  
+  
+#### HAL based  
+  
