@@ -433,11 +433,11 @@ void GPIOB_Config(void) {
     SYSCFG -> EXTICR[0] &= ~(0x01 << (1 * 4));	// Clear EXTI1 config
     SYSCFG -> EXTICR[0] |= (0x01 << (1 * 4));	// Set EXTI1 to PB1
     // step 6 : Enable EXTI1 and set detection type
-	EXTI -> IMR |= (0x01 << (1 * 1)); 	// Enable EXTI1 interrupt
-	EXTI -> FTSR |= (0x01 << (1 * 1));	// Enable falling edge
+    EXTI -> IMR |= (0x01 << (1 * 1)); 	// Enable EXTI1 interrupt
+    EXTI -> FTSR |= (0x01 << (1 * 1));	// Enable falling edge
     // step 7 : Call NVIC IRQ
-	NVIC_EnableIRQ(EXTI1_IRQn);		    // Enable EXTI1 interrupt in NVIC
-	NVIC_SetPriority(EXTI1_IRQn, 0);    // Set priority (Optional)
+    NVIC_EnableIRQ(EXTI1_IRQn);		    // Enable EXTI1 interrupt in NVIC
+    NVIC_SetPriority(EXTI1_IRQn, 0);    // Set priority (Optional)
 }
 
 int main() {
@@ -465,4 +465,32 @@ Enable the interrupt by using the interrupt mask and choose the type of detectio
 Call the NVIC API function and set the priority (though it’s optional, setting the priority is recommended in cases where the interrupt priority is important for certain tasks).  
   
 #### HAL based  
+**Step 1 :**  
+Select PB1 as GPIO_EXTI1.  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0010.png)  
+**Step 2 :**  
+In the GPIO Configuration, set the GPIO Mode to ```External Interrupt Mode with Falling Edge Trigger Detection``` and set GPIO Pull-up/Pull-down to ```Pull-up```.  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0011.png)  
+**Step 3 :**  
+In the NVIC options, enable the ```EXTI line1 interrupt``` to activate the interrupt.  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0012.png)  
+And don't forget to check the ```Code generation``` section. Once everything is set up correctly, you can proceed to generate the code.  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0013.png)  
+**Code Example :**  
+```c
+int count;
+
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
+    // Your code for interrupt event begin here
+	count++;
+}
+
+
+int main() {
+
+    while(1) {
+
+    }
+}
+```
   
