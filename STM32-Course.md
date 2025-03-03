@@ -455,7 +455,7 @@ void GPIOB_Config(void) {
     NVIC_SetPriority(EXTI1_IRQn, 0);    // Set priority (Optional)
 }
 
-int main() {
+int main(void) {
 
     GPIOB_Config();
 
@@ -517,7 +517,7 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
 }
 
 
-int main() {
+int main(void) {
 
     while(1) {
 
@@ -557,7 +557,7 @@ void GPIOC_Config(void) {
 	GPIOC -> PUPDR &= ~(0x03 << 26);
 }
 
-void main(void) {
+int main(void) {
     GPIOC_Config();
 
     while(1) {
@@ -599,3 +599,23 @@ Control the GPIO state (ON/OFF) using the ```ODR``` register.
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0016.png)  
   
 #### HAL based
+**Step 1 :**  
+Select PC13 as GPIO_Output.
+  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0017.png)  
+  
+**Step 2 :**  
+In the GPIO Configuration, set the GPIO output level to ```Low```, GPIO Mode to ```Output Push Pull```, GPIO Pull-up/Pull-down to ```No pull-up and no pull-down``` and set Maximum output speed to ```Low```
+  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0018.png)  
+  
+**Code Example :**  
+```c
+int main(void) {
+
+    while(1) {
+        HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13);
+        HAL_Delay(500);	// Delay 500ms
+    }
+}
+```
