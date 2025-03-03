@@ -525,3 +525,77 @@ int main() {
 }
 ```
   
+### GPIO Output
+Since GPIO (General-Purpose Input/Output), as its name suggests, has both input and output, its output is driven by P-MOS and N-MOS transistors, as shown in the GPIO structure diagram. The output configuration can be set in two modes:  
+1. Push-Pull Mode
+2. Open-Drain Mode  
+  
+#### REGISTER based
+  
+setup step
+```
+1. Enable GPIO Clock
+2. Configure GPIO Mode
+3. Set Output Type
+4. Configure Output Speed
+5. Config Pull-up/Pull-down (if needed)
+6. Write Output Data
+```
+**Code Example :**  
+```c
+void GPIOC_Config(void) {
+	// Enable GPIOC Clock
+	RCC -> AHB1ENR |= (0x01 << 2);
+	// Set PC13 as output
+	GPIOC -> MODER &= ~(0x03 << 26); 	// Clear bit 27:26 bit
+	GPIOC -> MODER |= (0x01 << 26);		// Set bit 27:26 bit to b01
+	// Set output type
+	GPIOC -> OTYPER &= ~(0x01 << 13);
+	// Set GPIO Speed (optional)
+	GPIOC -> OSPEEDR &= ~(0x03 << 26);
+	// Disable pull-up/pull-down
+	GPIOC -> PUPDR &= ~(0x03 << 26);
+}
+
+void main(void) {
+    GPIOC_Config();
+
+    while(1) {
+        GPIOC -> ODR ^= (1 << 13);
+        for(uint32_t i=0; i<=10000000; i++) {
+            __NOP();
+        }
+    }
+}
+```
+**Step 1 :**  
+Enable the clock for GPIOC.  
+  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0000.png)
+  
+**Step 2 :**  
+Configure the mode using the ```MODER``` register.  
+
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0001.png)
+    
+**Step 3 :**  
+Set the output type using the ```OTYPER``` register.  
+  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0014.png)
+  
+**Step 4 :**  
+Set the GPIO speed using the ```OSPEEDR``` register. The GPIO speed affects signal overshoot during state transitions—higher speed increases overshoot, which may impact certain devices.  
+  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0015.png)    
+  
+**Step 5 :**  
+Disable Pull-up/Pull-down using the ```PUPDR``` register, as the system does not require it.  
+  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0003.png)  
+  
+**Step 6 :**  
+Control the GPIO state (ON/OFF) using the ```ODR``` register.  
+  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0016.png)  
+  
+#### HAL based
