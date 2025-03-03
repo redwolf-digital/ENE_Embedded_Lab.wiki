@@ -306,24 +306,36 @@ int main(void) {
 **Step 1**  
 Since GPIO requires a clock for signal sampling, we need to enable the clock for GPIO. GPIOB is connected to the AHB1 bus, so we must refer to the section on Clock Configuration, specifically on page 117, section 6.3.9, **RCC AHB1 peripheral clock enable register (RCC_AHB1ENR)**.  
 so we will set bit 1 to 1  
+  
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0000.png)  
+  
 **Step 2**  
 After that, set the mode of the GPIO as needed.  
+  
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0001.png)  
+  
 **Step 3**  
 Read the status of the GPIO by accessing the IDR Register.  
+  
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0002.png)  
+  
 **Step 4 Upload and debug**  
 In the toolbar, if you click "build" (the hammer icon) and there are no errors, click "Debug" (the green bug icon)  and wait for the program to upload to the microcontroller.  
+  
 **Step 5**  
 After that, add the variable ```count``` in Live expressions and press the **Resume** button in the toolbar or **F8** to start debugging.  
+  
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/Debug_0000.png)  
+  
 circuit in test  
+  
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/SCH_0000.png)  
   
 #### HAL based
 In ```<project name>.ioc```, in Pinout view, click on pin PB1, select input, and then click ```Device Configuration Tool Code Generation```.  
+  
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/setting_0000.png)  
+  
 **Example :** Read PB1  
 ```c
 int count;
@@ -345,6 +357,7 @@ From the previous section, we can see that the system is unstable due to the flo
 Enabling Pull-up or Pull-down helps prevent the input from floating, making the input pin more stable. The Pull-up or Pull-down circuit can be implemented using an external resistor or by enabling the internal resistor in the microcontroller.  
   
 According to section 8.4.4, on page 158, set bits ```3:2``` in the ```GPIOx_PUPDR``` register to ```0x01``` to enable the internal pull-up resistor.  
+  
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0003.png)  
   
 #### REGISTER based
@@ -407,7 +420,9 @@ debug and try again.
 Input Interrupt is a mechanism in microcontrollers that allows the CPU to respond to external inputs without continuously looping to check the input status (Polling). It can trigger a special function to handle the event immediately without waiting for the loop cycle. This helps reduce power consumption in some chips, such as when receiving input from a user/sensor or waking up the MCU from Sleep mode.  
   
 #### REGISTER based
+  
 **Example :** Read PB1 interrupt with enable internal pull-up resistor and detect only falling signal  
+  
 ```c
 void EXTI1_IRQHandler(void) {
 	if(EXTI -> PR & EXTI_PR_PR1) {
@@ -451,31 +466,47 @@ int main() {
 
 ```
 **Step 1 to 3 :** are the same as the previous steps.  
+  
 **Step 4 :**  
 Since EXTI is connected to the APB2 bus, similar to GPIO, it is necessary to enable the clock for EXTI as well. This can be done through the RCC Register.  
+  
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0005.png)  
+  
 **Step 5 :**  
 Connect PB1 to EXTI1 by using ```SYSCFG_EXTICR[0]```.  
+  
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0006.png)  
+  
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0007.png)  
+  
 **Step 6 :**  
 Enable the interrupt by using the interrupt mask and choose the type of detection you want. Both edge types can be enabled, but in this case, only the Falling edge will be enabled.  
+  
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0009.png)  
+  
 **Step 7 :**  
 Call the NVIC API function and set the priority (though it’s optional, setting the priority is recommended in cases where the interrupt priority is important for certain tasks).  
   
 #### HAL based  
 **Step 1 :**  
 Select PB1 as GPIO_EXTI1.  
+  
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0010.png)  
+  
 **Step 2 :**  
 In the GPIO Configuration, set the GPIO Mode to ```External Interrupt Mode with Falling Edge Trigger Detection``` and set GPIO Pull-up/Pull-down to ```Pull-up```.  
+  
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0011.png)  
+  
 **Step 3 :**  
 In the NVIC options, enable the ```EXTI line1 interrupt``` to activate the interrupt.  
+  
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0012.png)  
+  
 And don't forget to check the ```Code generation``` section. Once everything is set up correctly, you can proceed to generate the code.  
+  
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/GPIO_0013.png)  
+  
 **Code Example :**  
 ```c
 int count;
