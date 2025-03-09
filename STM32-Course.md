@@ -681,6 +681,7 @@ Configure PA1, PA2, PA3, PA4, and PA5 as output according to the previous HAL co
   
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/setting_0001.png)  
   
+#### HAL based  
 ```c
 int main(void) {
 
@@ -703,5 +704,138 @@ circuit in test
   
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/SCH_0001.png)  
   
+# TIMER
+The TIMER module in the microcontroller is a critical feature used to manage time-based operations within the system. It allows precise control over various time-related actions, such as generating PWM signals, measuring time intervals, creating delays, and capturing events.  
+  
+**Key Features**  
+  
+**High Performance :** The timers in STM32F411CE support up to 32-bit resolution, allowing for precise time measurement and flexibility in handling long time intervals.  
+ 
+**Multiple Operating Modes :** STM32F411CE supports various timer modes, such as :  
+- **Basic Timer :** Used for simple time delays and event counting.
+- **PWM Mode :** For generating PWM signals to control external devices like motors.  
+- **Input Capture :** Captures external signal edges to measure frequency or period.  
 
+**Power-Efficient Operation :** The timers can operate in Sleep or Standby modes to save power while still performing essential timing tasks.
 
+### Just timer
+The Basic Timer in the microcontroller is a simple designed for basic time management tasks. It is ideal for generating precise time delays or counting events without the need for complex configurations. Basic Timers are particularly useful in applications where simplicity and efficiency are required.  
+
+#### REGISTER based  
+It can be configured through the following steps.  
+```
+1. Enable Clock for Timer
+2. Setting prescaler
+3. Setting Auto-Reload Register
+4. Start timer
+```
+```C
+void TIM3_Init(void) {
+	RCC -> APB1ENR |= (0x01 << 1);
+
+	/*
+	APB1 Clock = 100 MHz
+	for 5 uS is 1 / (5*10^-6) = 200000 Hz -> 200kHz
+
+	Prescaler = (System_Clk / Timer_target_in_Hz) - 1
+	Prescaler = (100 MHz / 200 kHz) - 1 -> ((100*10^6)/(200*10^3)) - 1
+	Prescaler = 499
+	*/
+	TIM3 -> PSC = 499;
+
+	// Set the auto-reload value
+	TIM3 -> ARR = 1;
+
+	// Start Timer
+	TIM3 -> CR1 |= (0x01 << 0);
+}
+
+int main(void) {
+    TIM3_Init();
+
+    while(1) {
+        if(TIM3 -> SR & TIM_SR_UIF) {
+            TIM3 -> SR &= ~(TIM_SR_UIF);
+
+            counter++;
+
+            if(counter == 200000) {
+                GPIOC -> ODR ^= (1 << 13);
+                counter_Sec++;
+                counter = 0;
+            }
+        }
+    }
+}
+
+```
+  
+**Step 1 :**  
+In this example, Timer 3 (TIM3) is connected to the APB1 Bus, so we need to enable the Clock for Timer 3 in the AHB1 Register.  
+  
+![](/image/wiki/TIM_0000.png)  
+  
+**Step 2 :**  
+Set the Prescaler, which can be obtained from  
+```
+AOB1 Clock = 100 MHz
+Frequency for 5 uS is 
+    1/(5*10^-6) = 200000 -> 200kHz
+
+Prescaler = (System Clk / Timer target in Hz) - 1
+Prescaler = (100 MHz / 200 kHz) - 1 -> ((100*10^6)/(200*10^3)) - 1
+Prescaler = 499
+```
+In this example, it will count every 5 µS.  
+  
+![](/image/wiki/TIM_0001.png)  
+  
+**Step 3 :**  
+Since the timer is now running at 200 kHz, each tick corresponds to 5 µs. To count every 5 µs, the auto-reload value is set to 1 (timer counts from 0 to 1).  
+  
+![](/image/wiki/TIM_0002.png)  
+  
+**Step 4 :**  
+Enable Timer  
+  
+![](/image/wiki/TIM_0003.png)  
+  
+**Step 5 :**  
+There are several ways to check whether the timer has counted to the specified time, but one common method is to read the Overflow flag in the register. When the overflow bit is set to 1 by hardware, it means the timer has reached its count. In the overflow flag checking function, after reading the register, we should reset the register flag each time to use it for the next check, and then proceed with the desired function.  
+  
+![](/image/wiki/TIM_0004.png)  
+  
+#### HAL based  
+```
+TIM3 > check Internal Clock option
+set :
+    Prescaler        -> 500-1
+    Counter Priode   -> 1
+```
+  
+![](/image/wiki/TIM_0005.png)  
+  
+```c
+int main(void) {
+    
+    HAL_TIM_Base_Start(&htim3);
+
+    while(1) {
+        if(__HAL_TIM_GET_FLAG(&htim3, TIM_FLAG_UPDATE) == SET) {
+            __HAL_TIM_CLEAR_FLAG(&htim3, TIM_FLAG_UPDATE);
+
+            counter++;
+
+            if(counter == 200000) {
+
+                HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13);
+
+                counter_Sec++;
+                counter = 0;
+            }
+        }
+    }
+}
+```
+  
+### Timer interrupt
