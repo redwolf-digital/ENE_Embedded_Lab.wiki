@@ -9,7 +9,7 @@
         - [Input Pull-up/Pull-down](https://github.com/redwolf-digital/ENE_Embedded_Lab/wiki/STM32-Course#gpio-input-pull-uppull-down)
     - [GPIO Input Interrupt](https://github.com/redwolf-digital/ENE_Embedded_Lab/wiki/STM32-Course#gpio-input-interrupt)
     - [GPIO Output](https://github.com/redwolf-digital/ENE_Embedded_Lab/wiki/STM32-Course#gpio-output)
-3. [TIMMER](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main)
+3. [TIMMER](https://github.com/redwolf-digital/ENE_Embedded_Lab/wiki/STM32-Course#timer)
     - [Just timer](https://github.com/redwolf-digital/ENE_Embedded_Lab/wiki/STM32-Course#just-timer)
     - [Timer Interrupt](https://github.com/redwolf-digital/ENE_Embedded_Lab/wiki/STM32-Course#timer-interrupt)
 4. [PWM]()
