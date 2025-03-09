@@ -773,7 +773,7 @@ int main(void) {
 **Step 1 :**  
 In this example, Timer 3 (TIM3) is connected to the APB1 Bus, so we need to enable the Clock for Timer 3 in the AHB1 Register.  
   
-![](/image/wiki/TIM_0000.png)  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/TIM_0000.png)  
   
 **Step 2 :**  
 Set the Prescaler, which can be obtained from  
@@ -788,22 +788,22 @@ Prescaler = 499
 ```
 In this example, it will count every 5 µS.  
   
-![](/image/wiki/TIM_0001.png)  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/TIM_0001.png)  
   
 **Step 3 :**  
 Since the timer is now running at 200 kHz, each tick corresponds to 5 µs. To count every 5 µs, the auto-reload value is set to 1 (timer counts from 0 to 1).  
   
-![](/image/wiki/TIM_0002.png)  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/TIM_0002.png)  
   
 **Step 4 :**  
 Enable Timer  
   
-![](/image/wiki/TIM_0003.png)  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/TIM_0003.png)  
   
 **Step 5 :**  
 There are several ways to check whether the timer has counted to the specified time, but one common method is to read the Overflow flag in the register. When the overflow bit is set to 1 by hardware, it means the timer has reached its count. In the overflow flag checking function, after reading the register, we should reset the register flag each time to use it for the next check, and then proceed with the desired function.  
   
-![](/image/wiki/TIM_0004.png)  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/TIM_0004.png)  
   
 #### HAL based  
 ```
@@ -813,7 +813,7 @@ set :
     Counter Priode   -> 1
 ```
   
-![](/image/wiki/TIM_0005.png)  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/TIM_0005.png)  
   
 ```c
 int main(void) {
