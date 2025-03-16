@@ -720,92 +720,22 @@ The TIMER module in the microcontroller is a critical feature used to manage tim
 
 ### Just timer
 The Basic Timer in the microcontroller is a simple designed for basic time management tasks. It is ideal for generating precise time delays or counting events without the need for complex configurations. Basic Timers are particularly useful in applications where simplicity and efficiency are required.  
-
-#### REGISTER based  
-It can be configured through the following steps.  
-```
-1. Enable Clock for Timer
-2. Setting prescaler
-3. Setting Auto-Reload Register
-4. Start timer
-```
-```C
-void TIM3_Init(void) {
-	RCC -> APB1ENR |= (0x01 << 1);
-
-	/*
-	APB1 Clock = 100 MHz
-	for 5 uS is 1 / (5*10^-6) = 200000 Hz -> 200kHz
-
-	Prescaler = (System_Clk / Timer_target_in_Hz) - 1
-	Prescaler = (100 MHz / 200 kHz) - 1 -> ((100*10^6)/(200*10^3)) - 1
-	Prescaler = 499
-	*/
-	TIM3 -> PSC = 499;
-
-	// Set the auto-reload value
-	TIM3 -> ARR = 1;
-
-	// Start Timer
-	TIM3 -> CR1 |= (0x01 << 0);
-}
-
-int main(void) {
-    TIM3_Init();
-
-    while(1) {
-        if(TIM3 -> SR & TIM_SR_UIF) {
-            TIM3 -> SR &= ~(TIM_SR_UIF);
-
-            counter++;
-
-            if(counter == 200000) {
-                GPIOC -> ODR ^= (1 << 13);
-                counter_Sec++;
-                counter = 0;
-            }
-        }
-    }
-}
-
-```
   
-**Step 1 :**  
-In this example, Timer 3 (TIM3) is connected to the APB1 Bus, so we need to enable the Clock for Timer 3 in the AHB1 Register.  
-  
-![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/TIM_0000.png)  
-  
-**Step 2 :**  
-Set the Prescaler, which can be obtained from  
+
+#### HAL based  
+In this experiment, an example will be given by setting the timer to 5 microseconds, calculated as follows.  
 ```
-AOB1 Clock = 100 MHz
+[ Example ] Set timer to 5 uS. 
+
 Frequency for 5 uS is 
-    1/(5*10^-6) = 200000 -> 200kHz
+Frequency = 1/T 
+Frequency = 1/(5*10^-6) = 200000 -> 200kHz
 
 Prescaler = (System Clk / Timer target in Hz) - 1
-Prescaler = (100 MHz / 200 kHz) - 1 -> ((100*10^6)/(200*10^3)) - 1
+Prescaler = (100 MHz / 200 kHz) - 1
+          = ((100*10^6)/(200*10^3)) - 1
 Prescaler = 499
 ```
-In this example, it will count every 5 µS.  
-  
-![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/TIM_0001.png)  
-  
-**Step 3 :**  
-Since the timer is now running at 200 kHz, each tick corresponds to 5 µs. To count every 5 µs, the auto-reload value is set to 1 (timer counts from 0 to 1).  
-  
-![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/TIM_0002.png)  
-  
-**Step 4 :**  
-Enable Timer  
-  
-![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/TIM_0003.png)  
-  
-**Step 5 :**  
-There are several ways to check whether the timer has counted to the specified time, but one common method is to read the Overflow flag in the register. When the overflow bit is set to 1 by hardware, it means the timer has reached its count. In the overflow flag checking function, after reading the register, we should reset the register flag each time to use it for the next check, and then proceed with the desired function.  
-  
-![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/TIM_0004.png)  
-  
-#### HAL based  
 ```
 TIM3 > check Internal Clock option
 set :
@@ -813,16 +743,19 @@ set :
     Counter Priode   -> 1
 ```
   
+```Prescaler``` is a frequency divider of the clock input of the timer, which is useful for increasing or decreasing the timing interval.  
+```Counter Priode``` Counter Period or Auto Reload is the maximum value before the counter resets itself, and its value increases when the timer completes one cycle.  
+  
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/TIM_0005.png)  
   
 ```c
 int main(void) {
     
-    HAL_TIM_Base_Start(&htim3);
+    HAL_TIM_Base_Start(&htim2);
 
     while(1) {
-        if(__HAL_TIM_GET_FLAG(&htim3, TIM_FLAG_UPDATE) == SET) {
-            __HAL_TIM_CLEAR_FLAG(&htim3, TIM_FLAG_UPDATE);
+        if(__HAL_TIM_GET_FLAG(&htim2, TIM_FLAG_UPDATE) == SET) {
+            __HAL_TIM_CLEAR_FLAG(&htim2, TIM_FLAG_UPDATE);
 
             counter++;
 
@@ -839,3 +772,28 @@ int main(void) {
 ```
   
 ### Timer interrupt
+This method for setting up the timer’s time will be done the same as the previous steps, with the following additional steps.  
+  
+**Step 1:**  
+![](/image/wiki/TIM_0006.png)  
+  
+**Step 2:**  
+![](/image/wiki/TIM_0007.png)  
+  
+**Step 3:**  
+![](/image/wiki/TIM_0008.png)  
+  
+The code will be as follows.  
+  
+```c
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
+	if(htim -> Instance == TIM2) {
+		// Your code begin here
+	}
+}
+
+void main() {
+
+}
+```  
+  
