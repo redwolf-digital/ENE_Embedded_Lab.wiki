@@ -775,13 +775,13 @@ int main(void) {
 This method for setting up the timer’s time will be done the same as the previous steps, with the following additional steps.  
   
 **Step 1:**  
-![](/image/wiki/TIM_0006.png)  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/TIM_0006.png)  
   
 **Step 2:**  
-![](/image/wiki/TIM_0007.png)  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/TIM_0007.png)  
   
 **Step 3:**  
-![](/image/wiki/TIM_0008.png)  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/TIM_0008.png)  
   
 The code will be as follows.  
   
