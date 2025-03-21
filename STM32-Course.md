@@ -775,25 +775,39 @@ int main(void) {
 This method for setting up the timer’s time will be done the same as the previous steps, with the following additional steps.  
   
 **Step 1:**  
+  
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/TIM_0006.png)  
   
 **Step 2:**  
+  
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/TIM_0007.png)  
   
 **Step 3:**  
+  
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/TIM_0008.png)  
   
 The code will be as follows.  
   
 ```c
-void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef* htim) {
 	if(htim -> Instance == TIM2) {
-		// Your code begin here
+		// Your code start here
 	}
 }
 
 void main() {
+    
+    HAL_Init();
+    SystemClock_Config();
+    MX_GPIO_Init();
+    
+    MX_TIM2_Init();
+
+    // Add for start timer interrupt
+    HAL_TIM_Base_Start_IT(&htim2);
 
 }
-```  
+```
+
+
   
