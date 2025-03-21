@@ -6,8 +6,11 @@ This is another method that allows the code to run without being blocked by dela
     
 ```c
 uint32_t count;
-uint32_t lastTime;
-uint32_t Settime = 200000;
+uint32_t lastTime_1;
+uint32_t Settime_1 = 200000;
+
+uint32_t lastTime_2;
+uint32_t Settime_2 = 15000;
 
 
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef* htim) {
@@ -21,10 +24,17 @@ int main(void) {
     HAL_TIM_Base_Start_IT(&htim3);
 
     while(1) {
-        if((count - lastTime) >= Settime) {
+        // Task 1
+        if((count - lastTime_1) >= Settime_1) {
             // Your program task
-            lastTime = count;
-	  }
+            lastTime_1 = count;
+	    }
+
+        // Task 2
+        if((count - lastTime_2) >= Settime_2) {
+            // Your program task
+            lastTime_2 = count;
+	    }
     }
 }
 ``` 
