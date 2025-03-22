@@ -13,14 +13,14 @@
     - [Just timer](https://github.com/redwolf-digital/ENE_Embedded_Lab/wiki/STM32-Course#just-timer)
     - [Timer Interrupt](https://github.com/redwolf-digital/ENE_Embedded_Lab/wiki/STM32-Course#timer-interrupt)
 4. [UART](https://github.com/redwolf-digital/ENE_Embedded_Lab/wiki/STM32-Course#uart)
-    - [UART Transmit]()
-    - [UART Receive]()
+    - [UART Transmit](https://github.com/redwolf-digital/ENE_Embedded_Lab/wiki/STM32-Course#basic-tx-data)
+    - [UART Receive](https://github.com/redwolf-digital/ENE_Embedded_Lab/wiki/STM32-Course#rx-data)
 5. [UART over USB]()
-    - [Tx](https://github.com/redwolf-digital/ENE_Embedded_Lab/wiki/STM32-Course#basic-tx-data)
-    - [Rx](https://github.com/redwolf-digital/ENE_Embedded_Lab/wiki/STM32-Course#rx-data)
-6. [I2C]()
-7. [SPI]()
-8. [PWM]()
-9. [Analog2Digital (ADC)]()
+    - [Tx]()
+    - [Rx]()
+6. I2C
+7. SPI
+8. PWM
+9. Analog2Digital (ADC)
 
 
