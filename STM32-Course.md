@@ -938,3 +938,175 @@ In this case, we already know the length of the message, so this method works we
 The reason is that ```HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)``` is the function called by the HAL every time data is received. However, handling the data whether processing it, storing it in a buffer, or forwarding it elsewhere is entirely up to us.
 So, you can think of ```HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)``` as saying:  
 ***"The data has arrived, now what do you want to do with it?"***
+  
+# UART over USB
+***UART over USB***, also known as ***Virtual COM Port***, is another method of communication using USB hardware. Normally, when UART is used to communicate between a computer and a device, a converter such as a USB to TTL chip like FTDI232 or CP2102 is required to translate the data. However, some STM32 models natively support USB and offer various communication options, eliminating the need for additional hardware converters like in other chipsets.  
+  
+Setup the project
+  
+  
+**Step 1 :**  
+```
+Categories > Connectivity > USB_OTG_FS
+
+Mode > Device only
+
+```
+
+  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/USB_VCP_0001.png)  
+  
+**Step 2 :**  
+```
+Middleware > USB_DEVICE
+
+Class For FS IP > Communication Device class (Virtual Port Com)
+PRODUCT_STRING > "Name device up to you"
+
+```
+  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/USB_VCP_0002.png)  
+    
+Sometimes, using USB hardware can limit the available main clock frequencies because USB requires a 48 MHz clock to function properly. This can cause issues with the PLL (Phase-Locked Loop) not being able to compute the frequency correctly. As a basic recommendation, using a 72 MHz clock 👍 is suggested for simplicity and to avoid any complications.
+  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/USB_VCP_0003.png)  
+  
+  
+After generating the code, try debugging. If you connect the USB to the computer, you should see the ***USB Serial Device*** in the ***Device Manager***. The COM port number will depend on the computer you're using.  
+  
+  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/USB_VCP_0004.png)  
+  
+  
+### Start Tx
+Example Code  
+```c
+#include "main.h"
+#include "usb_device.h"
+
+#include "usbd_cdc_if.h"
+#include "string.h"
+
+
+char *data = "HELLO WORLD\n";
+
+
+void SystemClock_Config(void);
+static void MX_GPIO_Init(void);
+
+int main(void) {
+    HAL_Init();
+    SystemClock_Config();
+    MX_GPIO_Init();
+    MX_USB_DEVICE_Init();
+
+    while(1) {
+
+
+        CDC_Transmit_FS((uint8_t *)data, strlen(data));
+	    HAL_Delay(1000);
+
+
+    }
+}
+```
+  
+  
+result  
+  
+  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/USB_VCP_0005.png)  
+  
+  
+To view the data, you can use a Serial Monitor or Serial Debug program. In this case, the program [CoolTerm](https://freeware.the-meiers.org/) will be used, but you can also use [PUTTY](https://www.putty.org/) as an alternative.  
+  
+  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/USB_VCP_0006.png)  
+  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/USB_VCP_0007.png)  
+  
+  
+> [!NOTE]
+> You will notice that when using Virtual COM Port, the baud rate can be set to any value. This is because it is a simulation, not a true hardware UART. As a result, there is no need for hardware synchronization, allowing you to use any baud rate without issues.
+  
+### Start Rx
+the function ```CDC_Receive_FS``` is a static function and hence can not be used outside that file.  
+We want to do something simple with a function. In this example, it will be an ***Echo***, where whatever you type will be sent back.
+  
+**Step 1:**  
+In **```main.c```**, create a global buffer to store the received data. The size of the buffer will directly affect the memory space used on the chip.  
+  
+```c
+#include "main.h"
+#include "usb_device.h"
+
+#include "usbd_cdc_if.h"
+#include "string.h"
+
+
+// Create global buffer
+uint8_t USB_RxBuff[64];
+
+
+void SystemClock_Config(void);
+static void MX_GPIO_Init(void);
+
+int main(void) {
+    HAL_Init();
+    SystemClock_Config();
+    MX_GPIO_Init();
+    MX_USB_DEVICE_Init();
+
+    while(1) {
+
+    }
+}
+```
+  
+**Step 2 :**  
+```
+Project > USB_DEVICE > APP > usbd_cdc.if.c
+```
+  
+  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/USB_VCP_0008.png)  
+  
+  
+In this step, it will be in the file **```usbd_cdc_if.c```** and will use the extern Buffer that was created earlier.  
+  
+> [!TIP]
+> ```extern``` is used to tell the compiler that a variable or function declared in the program will be defined (or declared) in other files that are not in the current file, allowing the use of variables or functions declared in other files.  
+  
+In lines approximately 51-53, write it as follows:  
+```c
+extern uint8_t USB_RxBuff[64];
+```
+  
+Make a small modification to the CDC_Receive_FS function as follows:  
+```c
+static int8_t CDC_Receive_FS(uint8_t* Buf, uint32_t *Len){
+  /* USER CODE BEGIN 6 */
+  USBD_CDC_SetRxBuffer(&hUsbDeviceFS, &Buf[0]);
+  USBD_CDC_ReceivePacket(&hUsbDeviceFS);
+
+
+  // modify code begin
+  memset (USB_RxBuff, 0x00, sizeof(USB_RxBuff));  // clear the buffer
+  uint8_t len = (uint8_t)*Len;
+  memcpy(USB_RxBuff, Buf, len);  // copy the data to the buffer
+  CDC_Transmit_FS(USB_RxBuff, strlen((char *)USB_RxBuff)); // send data in buffer to VCP
+  memset(Buf, 0x00, len);   // clear the Buf also
+
+
+  return (USBD_OK);
+  /* USER CODE END 6 */
+}
+```
+  
+result  
+When you type any text, it should return that text to the terminal.  
+  
+  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/USB_VCP_0009.png)  
+  
+  
