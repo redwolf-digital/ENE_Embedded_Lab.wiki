@@ -15,9 +15,9 @@
 4. [UART](https://github.com/redwolf-digital/ENE_Embedded_Lab/wiki/STM32-Course#uart)
     - [UART Transmit](https://github.com/redwolf-digital/ENE_Embedded_Lab/wiki/STM32-Course#basic-tx-data)
     - [UART Receive](https://github.com/redwolf-digital/ENE_Embedded_Lab/wiki/STM32-Course#rx-data)
-5. [UART over USB]()
-    - [Tx]()
-    - [Rx]()
+5. [UART over USB](https://github.com/redwolf-digital/ENE_Embedded_Lab/wiki/STM32-Course#uart-over-usb)
+    - [Transmit over USB](https://github.com/redwolf-digital/ENE_Embedded_Lab/wiki/STM32-Course#start-tx)
+    - [Receive over USB](https://github.com/redwolf-digital/ENE_Embedded_Lab/wiki/STM32-Course#start-rx)
 6. I2C
 7. SPI
 8. PWM
