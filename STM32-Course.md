@@ -808,6 +808,133 @@ void main() {
 
 }
 ```
-
-
   
+# UART
+**UART (Universal Asynchronous Receiver-Transmitter)** is one of the most commonly used serial communication protocols in embedded systems, microcontrollers, and various communication modules such as Bluetooth, GPS, and Wi-Fi modules.  
+  
+**How UART Works**  
+UART converts data between Parallel Data (inside the microcontroller) and Serial Data (transmitted to external devices) without using a shared clock signal (asynchronous). Data is sent one bit at a time, starting with a Start Bit, followed by Data Bits, an optional Parity Bit for error checking, and ending with one or more Stop Bits to indicate the end of the transmission.
+  
+**Baud Rate (Communication Speed)**  
+The baud rate defines the communication speed, measured in bits per second (bps), such as 9600, 115200, etc. Both transmitter and receiver must be configured with the same baud rate to communicate correctly.
+  
+**Limitations of UART**  
+- Point-to-point communication only (between two devices)
+- Limited communication distance (due to electrical signal degradation)
+- Both devices must use the same baud rate settings
+  
+  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/UART_0000.jpg)  
+  
+  
+### Setup project
+In the example, data will be transmitted and received via UART1 using the polling method.  
+  
+```
+Categories > Connectivity > USART1
+Mode > Asynchronous
+
+Baud Rate > 115200 Bits/s
+Word Length > 8 bits (include Parity)
+Parity > None
+Stop bits > 1 
+```
+  
+  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/UART_0001.png)  
+  
+  
+### Basic Tx data 
+```c
+#include "main.h"
+
+uint8_t TxData[] = "HELLO WORLD\n";
+
+UART_HandleTypeDef huart1;
+
+void SystemClock_Config(void);
+static void MX_GPIO_Init(void);
+static void MX_USART1_UART_Init(void);
+
+int main(void) {
+
+    HAL_Init();
+    SystemClock_Config();
+    MX_GPIO_Init();
+    MX_USART1_UART_Init();
+
+    while(1) {
+        // Tx data
+        HAL_UART_Transmit(&huart1, TxData, sizeof(TxData)-1, 1000);
+	    HAL_Delay(250);
+    }
+}
+```
+  
+result  
+  
+  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/UART_0002.png)  
+  
+  
+### Rx data
+For receiving UART data, the function ```HAL_UART_Receive(huart, pData, Size, Timeout)``` can be used. However, in many cases, using the polling method is not very efficient, as it requires looping the code to wait for incoming data. Often, data arrives randomly, and if the data is not read in time, it may be lost. Therefore, in this lab, the interrupt method will be introduced to allow more efficient data reception in the future.  
+  
+Each time data arrives, the MCU will jump to read the data and store it in the buffer. Therefore, we don’t have to worry about missing the data. However, the downside is that if too much data comes in, it can create a heavy load on the MCU.  
+  
+Setting project
+  
+  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/UART_0003.png)  
+  
+  
+Example Code
+```c
+#include "main.h"
+
+uint8_t TxData[] = "HELLO WORLD\n";
+uint8_t RxData[sizeof(TxData)];
+
+UART_HandleTypeDef huart1;
+
+void SystemClock_Config(void);
+static void MX_GPIO_Init(void);
+static void MX_USART1_UART_Init(void);
+
+
+void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart) {
+	HAL_UART_Receive_IT(&huart1, RxData, sizeof(TxData));
+}
+
+
+int main(void) {
+
+    HAL_Init();
+    SystemClock_Config();
+    MX_GPIO_Init();
+    MX_USART1_UART_Init();
+
+
+    // Start Rx data
+    HAL_UART_Receive_IT(&huart1, RxData, sizeof(TxData));
+
+
+    while(1) {
+        HAL_UART_Transmit(&huart1, TxData, sizeof(TxData)-1, 1000);
+	    HAL_Delay(250);
+    } 
+}
+```
+  
+result  
+  
+  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/UART_0004.png)  
+  
+  
+In this case, we already know the length of the message, so this method works well. However, in many situations, the length of the incoming data is unknown, such as data from GPS modules, ADS-B, or various control devices. Therefore, the method for receiving data with unknown length will be covered in the [STM32 Extra](https://github.com/redwolf-digital/ENE_Embedded_Lab/wiki/STM32-Extra) section for those who may need to use it.
+  
+**Q/A** : Many people may wonder why we need to use ```HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)```.  
+The reason is that ```HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)``` is the function called by the HAL every time data is received. However, handling the data whether processing it, storing it in a buffer, or forwarding it elsewhere is entirely up to us.
+So, you can think of ```HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)``` as saying:  
+***"The data has arrived, now what do you want to do with it?"***
