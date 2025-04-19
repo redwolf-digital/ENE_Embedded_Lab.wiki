@@ -1232,6 +1232,8 @@ Prescaler = 1
 ARR = 4096
 ```
   
+### Setup
+  
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/PWM_0000.png)
   
 ```c
