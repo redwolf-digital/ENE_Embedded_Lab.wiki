@@ -1115,7 +1115,9 @@ When you type any text, it should return that text to the terminal.
 ADC stands for Analog-to-Digital Converter. It is a circuit or device that converts an analog signal (a continuous signal like voltage) into a digital signal (a number that can be processed by a microcontroller or computer).
   
 ### conversion equation
-$$ V = \frac{\text{ADC}_{\text{value}}}{2^n - 1} \times V_{\text{ref}} $$
+```math
+V = \frac{\text{ADC}_{\text{value}}}{2^n - 1} \times V_{\text{ref}}
+```
 
 Where:
 - `V` = Calculated voltage
@@ -1182,21 +1184,21 @@ Examples:
   
 ### equation
 equation 1 :  
-$$
+```math
 \text{TIM\_CLK} = \frac{\text{APB\_TIM}}{\text{Prescaler}}
-$$
+```
   
 equation 2 :
   
-$$
+```math
 \text{Frequency} = \frac{\text{TIM\_CLK}}{\text{ARR}}
-$$
+```
   
 equation 3 :
   
-$$
+```math
 \text{DUTY\%} = \frac{\text{CCRx}}{\text{ARR}} \times 100
-$$
+```
   
   
   
@@ -1213,15 +1215,15 @@ Step 1:
 ```
 
 Step 2 :   
-$$
+```math
 \text{TIM\_CLK} = \frac{\text{APB\_TIM}}{\text{Prescaler}}
-$$
-$$
+```
+```math
 98.304\ \text{MHz} = \frac{100\ \text{MHz}}{\text{Prescaler}}
-$$
-$$
+```
+```math
 \text{Prescaler} = 1.017
-$$
+```
   
 summary 
   
