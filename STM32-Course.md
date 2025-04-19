@@ -1202,15 +1202,15 @@ $$
   
 in this examples PWM frequency is 24kHz and input data is 12bit and APB_TIM clock is 100MHz  
 Step 1:  
-$$
+```math
 \text{Frequency} = \frac{\text{TIM\_CLK}}{\text{ARR}}  
-$$
-$$
+```
+```math
 24\,\text{kHz} = \frac{\text{TIM\_CLK}}{2^{12}}
-$$
-$$
+```
+```math
 \text{TIM\_CLK} = 98.304\ \text{MHz}
-$$
+```
 
 Step 2 :   
 $$
