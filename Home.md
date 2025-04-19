@@ -20,7 +20,7 @@
     - [Receive over USB](https://github.com/redwolf-digital/ENE_Embedded_Lab/wiki/STM32-Course#start-rx)
 6. I2C
 7. SPI
-8. Analog2Digital (ADC)
-9. PWM
+8. [Analog2Digital (ADC)](https://github.com/redwolf-digital/ENE_Embedded_Lab/wiki/STM32-Course#analog-to-digital-adc)
+9. [PWM](https://github.com/redwolf-digital/ENE_Embedded_Lab/wiki/STM32-Course#pwm)
 
 
