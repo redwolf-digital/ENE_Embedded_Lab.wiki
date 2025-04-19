@@ -1110,3 +1110,155 @@ When you type any text, it should return that text to the terminal.
 ![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/USB_VCP_0009.png)  
   
   
+# Analog to Digital (ADC)
+  
+ADC stands for Analog-to-Digital Converter. It is a circuit or device that converts an analog signal (a continuous signal like voltage) into a digital signal (a number that can be processed by a microcontroller or computer).
+  
+### conversion equation
+$$ V = \frac{\text{ADC}_{\text{value}}}{2^n - 1} \times V_{\text{ref}} $$
+
+Where:
+- `V` = Calculated voltage
+- `ADC_value` = Value read from the ADC
+- `n` = ADC resolution in bits (e.g., 10-bit, 12-bit, etc.)
+- `V_ref` = Reference voltage
+
+### Setup
+In this example, the operation is based on polling and continuous conversion mode.  
+```
+Analog > ADC1 > IN0(PA0) > continuous conversion mode [Enable]
+```
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/ADC_0000.png)
+  
+Code  
+```c
+#include "main.h"
+
+
+uint16_t ADC_READ = 0;
+
+
+ADC_HandleTypeDef hadc1;
+
+void SystemClock_Config(void);
+static void MX_GPIO_Init(void);
+static void MX_ADC1_Init(void);
+
+int main(void) {
+
+    HAL_Init();
+    SystemClock_Config();
+    MX_GPIO_Init();
+    MX_ADC1_Init();
+
+    HAL_ADC_Start(&hadc1);
+
+    while (1) {
+
+
+        HAL_ADC_Start(&hadc1);
+        HAL_ADC_PollForConversion(&hadc1, 1);
+        ADC_READ = HAL_ADC_GetValue(&hadc1);
+        HAL_Delay(1);
+
+
+    }
+}
+```
+  
+  
+# PWM
+PWM stands for Pulse Width Modulation. It is a technique used to control power delivery or simulate analog output using a digital signal that switches between ON and OFF states.
+  
+PWM generates a square wave signal with a constant frequency but varies the amount of time the signal stays ON, known as the duty cycle.
+
+**Duty Cycle (%)** The percentage of one cycle in which the signal is ON.
+  
+Examples:
+  
+0% → Always OFF  
+50% → ON half the time  
+100% → Always ON  
+  
+### equation
+equation 1 :  
+$$
+\text{TIM\_CLK} = \frac{\text{APB\_TIM}}{\text{Prescaler}}
+$$
+  
+equation 2 :
+  
+$$
+\text{Frequency} = \frac{\text{TIM\_CLK}}{\text{ARR}}
+$$
+  
+equation 3 :
+  
+$$
+\text{DUTY\%} = \frac{\text{CCRx}}{\text{ARR}} \times 100
+$$
+  
+  
+  
+in this examples PWM frequency is 24kHz and input data is 12bit and APB_TIM clock is 100MHz  
+Step 1:  
+$$
+\text{Frequency} = \frac{\text{TIM\_CLK}}{\text{ARR}}  
+$$
+$$
+24\,\text{kHz} = \frac{\text{TIM\_CLK}}{2^{12}}
+$$
+$$
+\text{TIM\_CLK} = 98.304\ \text{MHz}
+$$
+
+Step 2 :   
+$$
+\text{TIM\_CLK} = \frac{\text{APB\_TIM}}{\text{Prescaler}}
+$$
+$$
+98.304\ \text{MHz} = \frac{100\ \text{MHz}}{\text{Prescaler}}
+$$
+$$
+\text{Prescaler} = 1.017
+$$
+  
+summary 
+  
+```
+Prescaler = 1
+ARR = 4096
+```
+  
+![](https://github.com/redwolf-digital/ENE_Embedded_Lab/blob/main/image/wiki/PWM_0000.png)
+  
+```c
+#include "main.h"
+
+
+uint16_t PWM_VALUE = 0;
+
+
+TIM_HandleTypeDef htim1;
+
+void SystemClock_Config(void);
+static void MX_GPIO_Init(void);
+static void MX_TIM1_Init(void);
+
+int main(void) {
+
+    HAL_Init();
+    SystemClock_Config();
+    MX_GPIO_Init();
+    MX_TIM1_Init();
+
+    while(1) {
+        
+        TIM1 -> CCR1 = (PWM_VALUE << 4);
+	    HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_1);
+
+    }
+}
+```
+  
+Since the input data is 12-bit while the CCR1 is 16-bit, it needs to be shifted left by 4 bits to fill the MSB.
